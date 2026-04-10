@@ -16,12 +16,8 @@ sdm_conn = sql.connect("SDM.db")
 def main():
     logger.info("Starting SDM synchronisation")
 
-    dbTables: dict[str, pd.Series[str]] = dict()
     for dbName in source_connections.keys():
-        dbTables[dbName] = pd.read_sql(f"SELECT name FROM sqlite_schema WHERE type = 'table';", source_connections[dbName])["name"]
-
-    for dbName in source_connections.keys():
-        source_tables = dbTables[dbName]
+        source_tables = pd.read_sql(f"SELECT name FROM sqlite_schema WHERE type = 'table';", source_connections[dbName])["name"]
         source_conn = source_connections[dbName]
         for table in source_tables:
             logger.info(f"Synchronising table \"{dbName}.{table}\"")
