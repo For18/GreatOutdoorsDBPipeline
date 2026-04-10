@@ -11,7 +11,7 @@ source_connections: dict[str, sql.Connection] = {
     "sales": sql.connect(base_relative_path + "GO_SALES-data.sqlite"),
     "staff": sql.connect(base_relative_path + "GO_STAFF-data.sqlite")
 }
-sdm_conn = sql.connect("SDM.db")
+sdm_conn = sql.connect("db/SDM.db")
 
 def main():
     logger.info("Starting SDM synchronisation")
