@@ -38,4 +38,4 @@ def insert_data(data: pd.DataFrame, destination: tuple[sql.Connection, str], col
 
 def insert_table(source: tuple[sql.Connection, str], destination: tuple[sql.Connection, str]):
     data = pd.read_sql(f"SELECT * FROM {source[1]};", source[0])
-    insert_data(data=data, destination=destination)
+    insert_data(data=data, destination=destination, columns=data.columns)
