@@ -13,7 +13,7 @@ def stringify_value_for_sql_query(value: any) -> str:
         if math.isnan(value): return stringify_value_for_sql_query(None)
         return str(value)
     elif type(value) is str:
-        return f"'{value.replace("'", "\\'")}'"
+        return f"'{value.replace("'", "''")}'"
     elif value is None:
         return "NULL"
     else:
