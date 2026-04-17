@@ -11,6 +11,13 @@ source_connections: dict[str, sql.Connection] = {
     "sales": sql.connect(base_relative_path + "GO_SALES-data.sqlite"),
     "staff": sql.connect(base_relative_path + "GO_STAFF-data.sqlite")
 }
+
+source_csv_files = {
+    "Exercise_Content/INVENTORY_LEVELS-data.csv": "inventory_level",
+    "Exercise_Content/PRODUCT_FORECAST-data.csv": "product_forecast",
+    "Exercise_Content/SALES_TARGET-data.csv": "sales_target"
+}
+
 sdm_conn = sql.connect("db/SDM.db")
 
 def main():
@@ -23,6 +30,16 @@ def main():
             logger.info(f"Synchronising table \"{dbName}.{table}\"")
             sdm_conn.execute(f"DELETE FROM {table};")
             util.insert_table(source=(source_conn, table), destination=(sdm_conn, table))
+    
+    for filePath in source_csv_files.keys():
+        tableName = source_csv_files[filePath]
+
+        logger.info(f"Synchonising csv file \"{filePath}\" to table \"{tableName}\"")
+        
+        data = pd.read_csv(filePath, encoding="latin-1")
+
+        sdm_conn.execute(f"DELETE FROM {tableName};")
+        util.insert_data(data, destination=(sdm_conn, tableName), columns=data.columns)
     
     logger.info("Finished SDM synchonisation")
 
