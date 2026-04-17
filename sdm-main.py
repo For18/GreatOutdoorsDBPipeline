@@ -5,7 +5,7 @@ from loguru import logger
     
 logger.add("logs/SDM_loading.log")
 
-base_relative_path = "Exercise_Content/GreatOutdoors/"
+base_relative_path = "Exercise_Content/"
 source_connections: dict[str, sql.Connection] = {
     "crm": sql.connect(base_relative_path + "CRM-data.sqlite"),
     "sales": sql.connect(base_relative_path + "GO_SALES-data.sqlite"),
