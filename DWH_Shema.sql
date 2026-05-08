@@ -56,8 +56,8 @@ CREATE TABLE CustomerContact (
     e_mail TEXT,
     gender TEXT,
 
-    PRIMARY KEY (customer_site_code),
     FOREIGN KEY (customer_site_code) REFERENCES CustomerStore (customer_site_code)
+    PRIMARY KEY (customer_contact_code),
 );
 
 CREATE TABLE SalesOffice (
