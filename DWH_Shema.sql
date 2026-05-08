@@ -86,16 +86,16 @@ CREATE TABLE SalesTarget (
     month DATE,
     sales_target TEXT,
     customer_code  INT,
-    product_number INT,
+    product_code INT,
 
     PRIMARY KEY (sales_representative_code, year, month),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
-    FOREIGN KEY (product_number) REFERENCES Product (product_number)
+    FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
 
 CREATE TABLE Product (
-    product_number INT,
+    product_code INT,
     introduction_date DATE,
     product_image TEXT,
     language TEXT,
@@ -104,7 +104,7 @@ CREATE TABLE Product (
     product_line_en TEXT,
     product_type_en TEXT,
 
-    PRIMARY KEY (product_number)
+    PRIMARY KEY (product_code)
 );
 
 CREATE TABLE SalesRepresentative (
@@ -149,23 +149,23 @@ CREATE TABLE Order (
 );
 
 CREATE TABLE ProductForecast (
-    product_number INT,
+    product_code INT,
     year TEXT,
     month TEXT,
     expected_volume INT,
 
-    PRIMARY KEY (product_number, year, month),
-    FOREIGN KEY (product_number) REFERENCES Product (product_number)
+    PRIMARY KEY (product_code, year, month),
+    FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
 
 CREATE TABLE InventoryLevel (
-    product_number INT,
+    product_code INT,
     year TEXT,
     month TEXT,
     inventory_count INT,
 
-    PRIMARY KEY (product_number, year, month),
-    FOREIGN KEY (product_number) REFERENCES Product (product_number)
+    PRIMARY KEY (product_code, year, month),
+    FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
 
 CREATE TABLE Customer (
@@ -181,7 +181,7 @@ CREATE TABLE Customer (
 CREATE TABLE OrderDetails (
     order_detail_code INT,
     order_number INT,
-    product_number INT,
+    product_code INT,
     quantity INT,
     unit_cost REAL,
     unit_price REAL,
@@ -191,5 +191,5 @@ CREATE TABLE OrderDetails (
     
     PRIMARY KEY (order_detail_code),
     FOREIGN KEY (order_number) REFERENCES Order (order_number),
-    FOREIGN KEY (product_number) REFERENCES Product (product_number)
+    FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
