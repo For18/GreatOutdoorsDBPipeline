@@ -135,14 +135,14 @@ CREATE TABLE Satisfaction (
 );
 
 CREATE TABLE Order (
-    order_number INT,
+    order_code INT,
     customer_store_code INT,
     sales_representative_code INT,
     sales_branch_code INT,
     order_date DATE,
     order_method TEXT,
 
-    PRIMARY KEY (order_number),
+    PRIMARY KEY (order_code),
     FOREIGN KEY (customer_store_code) REFERENCES CustomerStore (customer_store_code),
     FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
@@ -180,7 +180,7 @@ CREATE TABLE Customer (
 
 CREATE TABLE OrderDetails (
     order_detail_code INT,
-    order_number INT,
+    order_code INT,
     product_code INT,
     quantity INT,
     unit_cost REAL,
@@ -190,6 +190,6 @@ CREATE TABLE OrderDetails (
     margin REAL,
     
     PRIMARY KEY (order_detail_code),
-    FOREIGN KEY (order_number) REFERENCES Order (order_number),
+    FOREIGN KEY (order_code) REFERENCES Order (order_code),
     FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
