@@ -81,15 +81,15 @@ CREATE TABLE Training (
 );
 
 CREATE TABLE SalesTarget (
-    sales_staff_code INT,
+    sales_representative_code INT,
     year DATE,
     month DATE,
     sales_target TEXT,
     customer_code  INT,
     product_number INT,
 
-    PRIMARY KEY (sales_staff_code, year, month),
-    FOREIGN KEY (sales_staff_code) REFERENCES SalesRepresentative (sales_representative_code),
+    PRIMARY KEY (sales_representative_code, year, month),
+    FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
     FOREIGN KEY (product_number) REFERENCES Product (product_number)
 );
