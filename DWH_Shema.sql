@@ -28,7 +28,7 @@ CREATE TABLE SalesDemographic (
 );
 
 CREATE TABLE CustomerStore (
-    customer_site_code INT,
+    customer_store_code INT,
     customer_code INT,
     address1 TEXT,
     address2 TEXT,
@@ -47,7 +47,7 @@ CREATE TABLE CustomerStore (
 
 CREATE TABLE CustomerContact (
     customer_contact_code INT,
-    customer_site_code INT,
+    customer_store_code INT,
     first_name TEXT,
     last_name TEXT,
     job_position_en TEXT,
@@ -56,8 +56,8 @@ CREATE TABLE CustomerContact (
     e_mail TEXT,
     gender TEXT,
 
-    FOREIGN KEY (customer_site_code) REFERENCES CustomerStore (customer_site_code)
     PRIMARY KEY (customer_contact_code),
+    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore (customer_store_code)
 );
 
 CREATE TABLE SalesOffice (
@@ -136,14 +136,14 @@ CREATE TABLE Satisfaction (
 
 CREATE TABLE Order (
     order_number INT,
-    customer_site_code INT,
+    customer_store_code INT,
     sales_representative_code INT,
     sales_branch_code INT,
     order_date DATE,
     order_method TEXT,
 
     PRIMARY KEY (order_number),
-    FOREIGN KEY (customer_site_code) REFERENCES CustomerStore (customer_site_code),
+    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore (customer_store_code),
     FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
