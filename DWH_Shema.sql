@@ -144,6 +144,7 @@ CREATE TABLE Order (
 
     PRIMARY KEY (order_number),
     FOREIGN KEY (customer_site_code) REFERENCES CustomerStore (customer_site_code),
+    FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SaleRepresentative (sales_representative_code)
 );
 
