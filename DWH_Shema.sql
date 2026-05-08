@@ -41,7 +41,7 @@ CREATE TABLE CustomerStore (
     territory_name_en TEXT,
     store_active_indicator BOOLEAN,
 
-    PRIMARY KEY (customer_site_code),
+    PRIMARY KEY (customer_store_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (customer_code)
 );
 
