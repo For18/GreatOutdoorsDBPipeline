@@ -77,7 +77,7 @@ CREATE TABLE Training (
     course_description TEXT,
 
     PRIMARY KEY (year, sales_representative_code),
-    FOREIGN KEY (sales_representative_code) REFERENCES SaleRepresentative (sales_representative_code)
+    FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
 CREATE TABLE SalesTarget (
@@ -89,7 +89,7 @@ CREATE TABLE SalesTarget (
     product_number INT,
 
     PRIMARY KEY (sales_staff_code, year, month),
-    FOREIGN KEY (sales_staff_code) REFERENCES SaleRepresentative (sales_representative_code),
+    FOREIGN KEY (sales_staff_code) REFERENCES SalesRepresentative (sales_representative_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
     FOREIGN KEY (product_number) REFERENCES Product (product_number)
 );
@@ -107,7 +107,7 @@ CREATE TABLE Product (
     PRIMARY KEY (product_number)
 );
 
-CREATE TABLE SaleRepresentative (
+CREATE TABLE SalesRepresentative (
     sales_representative_code INT,
     first_name TEXT,
     last_name TEXT,
@@ -122,7 +122,7 @@ CREATE TABLE SaleRepresentative (
 
     PRIMARY KEY (sales_representative_code),
     FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
-    FOREIGN KEY (manager_code) REFERENCES SaleRepresentative (sales_representative_code)
+    FOREIGN KEY (manager_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
 CREATE TABLE Satisfaction (
@@ -131,7 +131,7 @@ CREATE TABLE Satisfaction (
     satisfaction_type_description TEXT,
 
     PRIMARY KEY (year, sales_representative_code),
-    FOREIGN KEY (sales_representative_code) REFERENCES SaleRepresentative (sales_representative_code)
+    FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
 CREATE TABLE Order (
@@ -145,7 +145,7 @@ CREATE TABLE Order (
     PRIMARY KEY (order_number),
     FOREIGN KEY (customer_site_code) REFERENCES CustomerStore (customer_site_code),
     FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
-    FOREIGN KEY (sales_representative_code) REFERENCES SaleRepresentative (sales_representative_code)
+    FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
 CREATE TABLE ProductForecast (
