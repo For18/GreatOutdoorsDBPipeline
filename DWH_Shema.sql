@@ -138,7 +138,7 @@ CREATE TABLE Order (
     order_code INT,
     customer_store_code INT,
     sales_representative_code INT,
-    sales_branch_code INT,
+    sales_office_code INT,
     order_date DATE,
     order_method TEXT,
 
