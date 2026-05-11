@@ -76,7 +76,7 @@ CREATE TABLE Training (
     course_code INT,
     course_description TEXT,
 
-    PRIMARY KEY (year, sales_representative_code),
+    PRIMARY KEY (year, sales_representative_code, course_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
