@@ -1,8 +1,8 @@
 CREATE TABLE CustomerHeadquarters (
     customer_hq_code INT,
     customer_name TEXT,
-    address1 TEXT,
-    address2 TEXT,
+    address TEXT,
+    address_addition TEXT,
     city TEXT,
     region TEXT,
     postal_zone TEXT,
@@ -30,8 +30,8 @@ CREATE TABLE SalesDemographic (
 CREATE TABLE CustomerStore (
     customer_store_code INT,
     customer_code INT,
-    address1 TEXT,
-    address2 TEXT,
+    address TEXT,
+    address_addition TEXT,
     city TEXT,
     state TEXT,
     zipcode TEXT,
