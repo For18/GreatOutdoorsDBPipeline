@@ -134,7 +134,7 @@ CREATE TABLE Satisfaction (
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
 
-CREATE TABLE Order (
+CREATE TABLE "Order" (
     order_code INT,
     customer_store_code INT,
     sales_representative_code INT,
@@ -190,6 +190,6 @@ CREATE TABLE OrderDetails (
     margin REAL,
     
     PRIMARY KEY (order_detail_code),
-    FOREIGN KEY (order_code) REFERENCES Order (order_code),
+    FOREIGN KEY (order_code) REFERENCES "Order" (order_code),
     FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
