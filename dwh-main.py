@@ -139,7 +139,7 @@ def transferProduct():
 
     product_dwh = pd.DataFrame()
     product_dwh["product_code"] = product["PRODUCT_NUMBER"]
-    product_dwh["introduction_date"] = product["INTRODUCTION_DATE"]
+    product_dwh["introduction_date"] = product["INTRODUCTION_DATE"].apply(util.convert_date)
     product_dwh["product_image"] = product["PRODUCT_IMAGE"]
     product_dwh["language"] = product["LANGUAGE"]
     product_dwh["description"] = product["DESCRIPTION"]
@@ -165,7 +165,7 @@ def transferSalesRepresentative():
     sales_rep_dwh["extension"] = [*staff["EXTENSION"], *representative["EXTENSION"]]
     sales_rep_dwh["fax"] = [*staff["FAX"], *representative["FAX"]]
     sales_rep_dwh["email"] = [*staff["EMAIL"], *representative["EMAIL"]]
-    sales_rep_dwh["date_hired"] = [*staff["DATE_HIRED"], *representative["DATE_HIRED"]]
+    sales_rep_dwh["date_hired"] = pd.Series([*staff["DATE_HIRED"], *representative["DATE_HIRED"]]).apply(util.convert_date)
     sales_rep_dwh["sales_office_code"] = [*staff["SALES_BRANCH_CODE"], *representative["SALES_OFFICE_CODE"]]
     sales_rep_dwh["manager_code"] = representative["MANAGER_CODE"]
 
@@ -197,7 +197,7 @@ def transferOrder():
     order_dwh["customer_store_code"] = order_header["RETAILER_SITE_CODE"]
     order_dwh["sales_representative_code"] = order_header["SALES_STAFF_CODE"]
     order_dwh["sales_office_code"] = order_header["SALES_BRANCH_CODE"]
-    order_dwh["order_date"] = order_header["ORDER_DATE"]
+    order_dwh["order_date"] = order_header["ORDER_DATE"].apply(util.convert_date)
     order_dwh["order_method"] = order_method["ORDER_METHOD_EN"]
 
     DWH_CONN.execute("DELETE FROM 'Order';")
