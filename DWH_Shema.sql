@@ -93,7 +93,7 @@ CREATE TABLE SalesTarget (
 
     PRIMARY KEY (sales_representative_code, year, month, customer_code, product_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code),
-    FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
+    FOREIGN KEY (customer_code) REFERENCES Customer (customer_code),
     FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
 
