@@ -39,7 +39,7 @@ CREATE TABLE CustomerStore (
     country_en TEXT,
     country_flag_image TEXT,
     territory_name_en TEXT,
-    store_active_indicator BOOLEAN,
+    active_indicator BOOLEAN,
 
     PRIMARY KEY (customer_store_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (customer_code)
@@ -62,10 +62,12 @@ CREATE TABLE CustomerContact (
 
 CREATE TABLE SalesOffice (
     sales_office_code INT,
-    address1 TEXT,
-    address2 TEXT,
-    POSTAL_ZONE TEXT,
-    COUNTRY_CODE TEXT,
+    address TEXT,
+    address_addition TEXT,
+    city TEXT,
+    region TEXT,
+    postal_zone TEXT,
+    country_code TEXT,
 
     PRIMARY KEY (sales_office_code)
 );
@@ -85,10 +87,11 @@ CREATE TABLE SalesTarget (
     year DATE,
     month DATE,
     sales_target TEXT,
-    customer_code  INT,
+    customer_code INT,
+    customer_name TEXT,
     product_code INT,
 
-    PRIMARY KEY (sales_representative_code, year, month),
+    PRIMARY KEY (sales_representative_code, year, month, customer_code, product_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code),
     FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
     FOREIGN KEY (product_code) REFERENCES Product (product_code)
