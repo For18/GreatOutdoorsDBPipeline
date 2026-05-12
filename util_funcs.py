@@ -1,7 +1,7 @@
 import sqlite3 as sql
 import pandas as pd
 from loguru import logger
-import datetime
+from datetime import datetime
 import math
 import traceback
 
