@@ -21,7 +21,7 @@ def stringify_value_for_sql_query(value: any) -> str:
 
 def insert_data(data: pd.DataFrame, destination: tuple[sql.Connection, str], columns: list[str] = None):
     if data.shape[0] == 0: return
-    query = f"INSERT INTO {destination[1]}{f" ({",".join(columns)})" if columns is not None else ""} VALUES "
+    query = f"INSERT INTO '{destination[1]}'{f" ({",".join(columns)})" if columns is not None else ""} VALUES "
 
     for row in data.iterrows():
         query += "("
