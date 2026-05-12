@@ -1,6 +1,7 @@
 import sqlite3 as sql
 import pandas as pd
 from loguru import logger
+import datetime
 import math
 import traceback
 
@@ -40,3 +41,7 @@ def insert_data(data: pd.DataFrame, destination: tuple[sql.Connection, str], col
 def insert_table(source: tuple[sql.Connection, str], destination: tuple[sql.Connection, str]):
     data = pd.read_sql(f"SELECT * FROM {source[1]};", source[0])
     insert_data(data=data, destination=destination, columns=data.columns)
+
+def convert_date(date: str) -> str:
+    dt = datetime.strptime(date, "%d-%b-%Y %I:%M:%S %p")
+    return dt.strftime("%Y-%m-%d")
