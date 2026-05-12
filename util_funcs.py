@@ -23,9 +23,10 @@ def insert_data(data: pd.DataFrame, destination: tuple[sql.Connection, str], col
     if data.shape[0] == 0: return
     query = f"INSERT INTO '{destination[1]}'{f" ({",".join(columns)})" if columns is not None else ""} VALUES "
 
-    for row in data.iterrows():
+    for row in data.itertuples():
         query += "("
-        for value in row[1]:
+        row = row[1:]
+        for value in row:
             query += stringify_value_for_sql_query(value) + ","
         query = query[:-1] + "),"
     query = query[:-1] + ";"
