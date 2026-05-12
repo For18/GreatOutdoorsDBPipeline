@@ -13,8 +13,17 @@ def transferCustomerHeadquarters():
     
     customer_headquarters = pd.read_sql("SELECT * FROM customer_headquarters;", SDM_CONN)
     customer_segment = pd.read_sql("SELECT * FROM customer_segment;", SDM_CONN)
-    customer_headquarters_dwh = pd.merge(customer_headquarters, customer_segment, left_on="CUSTOMER_CODEMR", right_on="SEGMENT_CODE", how="left")
-    customer_headquarters_dwh.to_sql("CustomerHeadquarters", DWH_CONN, if_exists="replace", index=False)
+    customer_headquarters_dwh = pd.merge(customer_headquarters, customer_segment, on="SEGMENT_CODE", how="left")
+
+    customer_headquarters_dwh.rename(columns={
+        "CUSTOMER_CODEMR": "CUSTOMER_HQ_CODE",
+        "ADDRESS1": "ADDRESS",
+        "ADDRESS2": "ADDRESS_ADDITION",
+    }, inplace=True)
+    customer_headquarters_dwh.drop("SEGMENT_CODE", axis=1, inplace=True)
+
+    DWH_CONN.execute("DELETE FROM CustomerHeadquarters;")
+    util.insert_data(customer_headquarters_dwh, destination=(DWH_CONN, "CustomerHeadquarters"), columns=customer_headquarters_dwh.columns)
 
 def transferSalesDemographic():
     logger.info("Transferring SalesDemographic")
@@ -24,6 +33,8 @@ def transferSalesDemographic():
     
     data = pd.merge(sales_demographic, age_group, how="left", on="AGE_GROUP_CODE")
     data = data.drop("AGE_GROUP_CODE", axis=1)
+    data.rename(columns={"CUSTOMER_CODEMR": "CUSTOMER_HQ_CODE"}, inplace=True)
+
     data = data.rename(columns=(lambda c: c.lower()))
 
     DWH_CONN.execute("DELETE FROM SalesDemographic;")
@@ -86,7 +97,11 @@ def transferSalesOffice():
     sales_office_dwh["region"] = [*sales_office["REGION"], *sales_branch["REGION"]]
     sales_office_dwh["postal_zone"] = [*sales_office["ZIPCODE"], *sales_branch["POSTAL_ZONE"]]
     sales_office_dwh["country_code"] = [*sales_office["COUNTRY_CODE"], *sales_branch["COUNTRY_CODE"]]
-    sales_office_dwh.to_sql("SalesOffice", DWH_CONN, if_exists="replace", index=False)
+
+    sales_office_dwh.drop_duplicates(["sales_office_code"], inplace=True)    
+
+    DWH_CONN.execute("DELETE FROM SalesOffice;")
+    util.insert_data(sales_office_dwh, destination=(DWH_CONN, "SalesOffice"), columns=sales_office_dwh.columns)
 
 def transferTraining():
     logger.info("Transferring Training")
@@ -97,23 +112,24 @@ def transferTraining():
     training_dwh = pd.merge(training, course, how="left", left_on="COURSE_CODE", right_on="COURSE_CODE")
 
     DWH_CONN.execute("DELETE FROM Training;")
-    util.insert_data(training_dwh, destination=(DWH_CONN, "Training"))
+    util.insert_data(training_dwh, destination=(DWH_CONN, "Training"), columns=training_dwh.columns)
 
 def transferSalesTarget():
     logger.info("Transferring SalesTarget")
 
     sales_target =  pd.read_sql("SELECT * FROM sales_target;", SDM_CONN)
     sales_target.rename(columns={
-        'SALES_STAFF_CODE': 'sales_reprasentitive_code',
+        'SALES_STAFF_CODE': 'sales_representative_code',
         'SALES_YEAR': 'year',
         'SALES_PERIOD': 'month',
         'RETAILER_NAME': 'customer_name',
         'SALES_TARGET': 'sales_target',
         'RETAILER_CODE': 'customer_code',
         'PRODUCT_NUMBER': 'product_code',
-        }
-        , inplace=True)
-    sales_target.to_sql("SalesTarget", DWH_CONN, if_exists="replace", index=False)
+    }, inplace=True)
+
+    DWH_CONN.execute("DELETE FROM SalesTarget;")
+    util.insert_data(sales_target, destination=(DWH_CONN, "SalesTarget"), columns=sales_target.columns)
 
 def transferProduct():
     logger.info("Transferring Product")
