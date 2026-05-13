@@ -30,7 +30,7 @@ CREATE TABLE SalesDemographic (
 CREATE TABLE CustomerStore_History (
     sk INT,
     active_from DATE,
-    active_to DATE
+    active_to DATE,
     customer_store_code INT,
     customer_code INT,
     address TEXT,
