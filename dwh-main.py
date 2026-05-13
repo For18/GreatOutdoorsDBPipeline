@@ -96,7 +96,7 @@ def transferCustomerContact():
 
     current = pd.read_sql("SELECT * FROM CustomerContact;", DWH_CONN)
     inserts, updates, deletes = util.split_table_change_categories(
-        data, current,
+        customer_contact, current,
         on="customer_contact_code"
     )
     for update in updates.iterrows():
