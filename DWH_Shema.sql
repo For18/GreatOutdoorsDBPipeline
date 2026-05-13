@@ -222,6 +222,9 @@ CREATE TABLE OrderDetails (
     unit_sale_price REAL,
     production_cost REAL,
     margin REAL,
+    return_date DATE,
+    return_description TEXT,
+    return_quantity INT,
     
     PRIMARY KEY (order_detail_code),
     FOREIGN KEY (order_code) REFERENCES "Order" (order_code),

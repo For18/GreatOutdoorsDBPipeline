@@ -286,17 +286,22 @@ def transferOrderDetails():
     logger.info("Transferring OrderDetails")
     order_details = pd.read_sql("SELECT * FROM order_details;", SDM_CONN)
     product = pd.read_sql("SELECT * FROM product;", SDM_CONN)
+    returned_item = pd.read_sql("SELECT * FROM returned_item;", SDM_CONN)
+    return_reason = pd.read_sql("SELECT * FROM return_reason;", SDM_CONN)
 
     order_details = pd.merge(order_details, product, how="left", on="PRODUCT_NUMBER")
+    order_details = pd.merge(order_details, returned_item, how = "left", on="ORDER_DETAIL_CODE")
+    order_details = pd.merge(order_details, return_reason, how="left", on="RETURN_REASON_CODE")
 
     order_details = order_details.rename(columns=(lambda c: c.lower()))
 
     order_details.rename(columns={
         "order_number": "order_code",
         "product_number": "product_code",
+        "return_description_en": "return_description",
     }, inplace=True)
 
-    order_details.drop(["introduction_date", "product_type_code", "product_image", "language", "product_name", "description"], axis=1, inplace=True)
+    order_details.drop(["introduction_date", "product_type_code", "product_image", "language", "product_name", "description", "return_code", "return_reason_code"], axis=1, inplace=True)
 
     DWH_CONN.execute("DELETE FROM OrderDetails;")
     util.insert_data(order_details, destination=(DWH_CONN, "OrderDetails"), columns=order_details.columns)
