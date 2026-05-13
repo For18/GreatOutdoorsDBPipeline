@@ -5,10 +5,6 @@ from datetime import datetime
 import math
 import traceback
 
-# TODO: actually make it log to a dedicated log target
-def log(target, type, message):
-   pass
-
 def stringify_value_for_sql_query(value: any) -> str:
     if type(value) is int or type(value) is float:
         if math.isnan(value): return stringify_value_for_sql_query(None)
