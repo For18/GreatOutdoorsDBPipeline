@@ -222,6 +222,7 @@ CREATE TABLE OrderDetails (
     unit_sale_price REAL,
     production_cost REAL,
     margin REAL,
+    turnover_total REAL,
     return_date DATE,
     return_description TEXT,
     return_quantity INT,

@@ -303,6 +303,8 @@ def transferOrderDetails():
 
     order_details.drop(["introduction_date", "product_type_code", "product_image", "language", "product_name", "description", "return_code", "return_reason_code"], axis=1, inplace=True)
 
+    order_details["turnover_total"] = order_details["unit_sale_price"].map(float) * order_details["quantity"].map(int)
+
     DWH_CONN.execute("DELETE FROM OrderDetails;")
     util.insert_data(order_details, destination=(DWH_CONN, "OrderDetails"), columns=order_details.columns)
 
