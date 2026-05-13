@@ -74,6 +74,8 @@ def transferCustomerStore():
     
     data.rename(columns=lambda v: v.lower(), inplace=True)
 
+    data["customer_store_code"] = data["customer_store_code"].map(lambda v: int(v))
+
     current = pd.read_sql("SELECT * FROM CustomerStore;", DWH_CONN)
     inserts, updates, deletes = util.split_table_change_categories(
         data, current,
@@ -93,6 +95,11 @@ def transferCustomerContact():
     current_date = datetime.today()
 
     customer_contact = pd.read_sql("SELECT * FROM customer_contact;", SDM_CONN)
+
+    customer_contact.rename(columns=lambda v: v.lower(), inplace=True)
+    customer_contact.rename(columns={"customer_site_code": "customer_store_code"}, inplace=True)
+
+    customer_contact["customer_contact_code"] = customer_contact["customer_contact_code"].map(lambda v: int(v))
 
     current = pd.read_sql("SELECT * FROM CustomerContact;", DWH_CONN)
     inserts, updates, deletes = util.split_table_change_categories(
