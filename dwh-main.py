@@ -2,6 +2,7 @@ import pandas as pd
 import sqlite3 as sql
 import util_funcs as util
 from loguru import logger
+from datetime import datetime
 
 logger.add("logs/DWH_loading.log")
 
@@ -42,6 +43,7 @@ def transferSalesDemographic():
     
 def transferCustomerStore():
     logger.info("Transferring CustomerStore")
+    current_date = datetime.today()
 
     customer_store = pd.read_sql("SELECT * FROM customer_store;", SDM_CONN)
     retailer_site = pd.read_sql("SELECT * FROM retailer_site;", SDM_CONN)
@@ -72,16 +74,39 @@ def transferCustomerStore():
     
     data.rename(columns=lambda v: v.lower(), inplace=True)
 
-    DWH_CONN.execute("DELETE FROM CustomerStore;")
-    util.insert_data(data, destination=(DWH_CONN, "CustomerStore"), columns=data.columns)
+    current = pd.read_sql("SELECT * FROM CustomerStore;", DWH_CONN)
+    inserts, updates, deletes = util.split_table_change_categories(
+        data, current,
+        on="customer_store_code"
+    )
+    for update in updates.iterrows():
+        deletes.loc[len(deletes)] = update[1]
+        inserts.loc[len(inserts)] = update[1]
+    deleted_ids = deletes["customer_store_code"].drop_duplicates()
+    if len(deleted_ids) > 0: DWH_CONN.execute(f"UPDATE CustomerStore_History SET active_to = '{current_date.strftime("%Y-%m-%d")}' WHERE active_to IS NULL AND customer_store_code IN ({",".join([str(v) for v in deleted_ids])});")
+    inserts["active_from"] = current_date.strftime("%Y-%m-%d")
+    inserts["active_to"] = None
+    util.insert_data(inserts, destination=(DWH_CONN, "CustomerStore_History"), columns=inserts.columns)
 
 def transferCustomerContact():
     logger.info("Transferring CustomerContact")
+    current_date = datetime.today()
 
     customer_contact = pd.read_sql("SELECT * FROM customer_contact;", SDM_CONN)
 
-    DWH_CONN.execute("DELETE FROM CustomerContact;")
-    util.insert_data(customer_contact, destination=(DWH_CONN, "CustomerContact")) # Columns are in same order
+    current = pd.read_sql("SELECT * FROM CustomerContact;", DWH_CONN)
+    inserts, updates, deletes = util.split_table_change_categories(
+        data, current,
+        on="customer_contact_code"
+    )
+    for update in updates.iterrows():
+        deletes.loc[len(deletes)] = update[1]
+        inserts.loc[len(inserts)] = update[1]
+    deleted_ids = deletes["customer_contact_code"].drop_duplicates()
+    if len(deleted_ids) > 0: DWH_CONN.execute(f"UPDATE CustomerContact_History SET active_to = '{current_date.strftime("%Y-%m-%d")}' WHERE active_to IS NULL AND customer_contact_code IN ({",".join([str(v) for v in deleted_ids])});")
+    inserts["active_from"] = current_date.strftime("%Y-%m-%d")
+    inserts["active_to"] = None
+    util.insert_data(inserts, destination=(DWH_CONN, "CustomerContact_History"), columns=inserts.columns)
 
 def transferSalesOffice():
     logger.info("Transferring SalesOffice")

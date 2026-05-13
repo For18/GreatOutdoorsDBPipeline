@@ -27,7 +27,10 @@ CREATE TABLE SalesDemographic (
     FOREIGN KEY (customer_hq_code) REFERENCES CustomerHeadquarters (customer_hq_code)
 );
 
-CREATE TABLE CustomerStore (
+CREATE TABLE CustomerStore_History (
+    sk INT,
+    active_from DATE,
+    active_to DATE
     customer_store_code INT,
     customer_code INT,
     address TEXT,
@@ -41,11 +44,28 @@ CREATE TABLE CustomerStore (
     territory_name_en TEXT,
     active_indicator BOOLEAN,
 
-    PRIMARY KEY (customer_store_code),
+    PRIMARY KEY (sk),
     FOREIGN KEY (customer_code) REFERENCES Customer (customer_code)
 );
+CREATE VIEW CustomerStore AS SELECT
+    customer_store_code,
+    customer_code,
+    address,
+    address_addition,
+    city,
+    state,
+    zipcode,
+    country_code,
+    country_en,
+    country_flag_image,
+    territory_name_en,
+    active_indicator
+FROM CustomerStore_History WHERE active_to IS NULL;
 
-CREATE TABLE CustomerContact (
+CREATE TABLE CustomerContact_History (
+    sk INT,
+    active_from DATE,
+    active_to DATE,
     customer_contact_code INT,
     customer_store_code INT,
     first_name TEXT,
@@ -56,9 +76,20 @@ CREATE TABLE CustomerContact (
     e_mail TEXT,
     gender TEXT,
 
-    PRIMARY KEY (customer_contact_code),
-    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore (customer_store_code)
+    PRIMARY KEY (sk),
+    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore_History (sk)
 );
+CREATE VIEW CustomerContact AS SELECT
+    customer_contact_code,
+    customer_store_code,
+    first_name,
+    last_name,
+    job_position_en,
+    extension,
+    fax,
+    e_mail,
+    gender
+FROM CustomerContact_History WHERE active_to IS NULL;
 
 CREATE TABLE SalesOffice (
     sales_office_code INT,
@@ -93,7 +124,7 @@ CREATE TABLE SalesTarget (
 
     PRIMARY KEY (sales_representative_code, year, month, customer_code, product_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code),
-    FOREIGN KEY (customer_code) REFERENCES Customer (customer_code),
+    FOREIGN KEY (customer_code) REFERENCES Customer (Customer),
     FOREIGN KEY (product_code) REFERENCES Product (product_code)
 );
 
@@ -146,7 +177,7 @@ CREATE TABLE "Order" (
     order_method TEXT,
 
     PRIMARY KEY (order_code),
-    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore (customer_store_code),
+    FOREIGN KEY (customer_store_code) REFERENCES CustomerStore_History (sk),
     FOREIGN KEY (sales_office_code) REFERENCES SalesOffice (sales_office_code),
     FOREIGN KEY (sales_representative_code) REFERENCES SalesRepresentative (sales_representative_code)
 );
